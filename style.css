@@ -1,0 +1,210 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #111827;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  margin: 0 10px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+
+  /* 🌌 samakan dengan background gelap */
+  background: transparent;
+
+  /* biar teks lebih hidup di dark theme */
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SECTION ===== */
+section h2 {
+  color: #ffffff;
+  margin-bottom: 20px;
+  transition: 0.4s ease;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+/* CARD */
+.card {
+  background: #1f2937;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 10px;
+  display: inline-block;
+  width: 200px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111827;
+}
+
+/* ===== LIGHT MODE ===== */
+.light {
+  background: white;
+  color: black;
+}
+
+.light nav,
+.light footer {
+  background: #e5e7eb;
+}
+
+.light .card {
+  background: #f3f4f6;
+}
+
+/* ===== ANIMATED DARK BACKGROUND ===== */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+
+  /* 🔥 background gelap aesthetic */
+  background: radial-gradient(circle at top, #1e293b 0%, #0b0f1a 40%, #000000 100%);
+}
+
+
+/* bentuk partikel */
+.background span {
+  position: absolute;
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 50%;
+  animation: move 20s linear infinite;
+  bottom: -150px;
+}
+
+/* variasi posisi & ukuran */
+.background span:nth-child(1) {
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 15s;
+}
+
+.background span:nth-child(2) {
+  left: 25%;
+  animation-duration: 18s;
+}
+
+.background span:nth-child(3) {
+  left: 40%;
+  width: 25px;
+  height: 25px;
+  animation-duration: 22s;
+}
+
+.background span:nth-child(4) {
+  left: 70%;
+  animation-duration: 17s;
+}
+
+.background span:nth-child(5) {
+  left: 85%;
+  width: 18px;
+  height: 18px;
+  animation-duration: 25s;
+}
+
+/* animasi naik */
+@keyframes move {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1000px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  background: rgba(59, 130, 246, 0.15);
+  filter: blur(120px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: rgba(147, 51, 234, 0.12);
+  filter: blur(120px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #3b82f6;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  z-index: 9999;
+}
+
+/* titik kecil di tengah */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #3b82f6;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* efek hover  */
+body:hover .cursor {
+  transform: translate(-50%, -50%) scale(1.5);
+}
